@@ -1,6 +1,6 @@
 # Forecasting S&P 500 volatility with free public data
 
-**Status: in progress.** Setup is done and the data stage is being built. There are no results yet.
+**Status: in progress.** Stage 1 of 5, the data, is built and checked. No forecasts have been made yet, so there are no results.
 
 **Volatility** is how much a price swings, whichever way it goes. This project forecasts how much the S&P 500 will swing tomorrow and over the next 30 days, using past prices and a broad set of free public data on news, interest rates, the economy and financial stress. It then checks whether that public data adds anything to the **VIX**, which is worked out from option prices and shows how much traders expect the S&P 500 to swing over the next 30 days.
 
@@ -16,6 +16,8 @@ It is a practice project that aims to be careful. It does not forecast returns, 
 | `checks/` | Separate scripts that rebuild key numbers another way |
 
 The data is not uploaded. The notebook downloads it on the first run and keeps it in `data/`.
+
+To run it: `pip install -r requirements.txt`, then open the notebook and run all cells. The first run downloads about 180 MB.
 
 ## Hidden years
 Everything is built and scored on 2004 to 2018. The loader cuts the data at 31 December 2018. The years from 2019 will be opened once, after the method is final, and reported whatever they show.
