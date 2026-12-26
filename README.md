@@ -26,7 +26,7 @@ The numbers are improvements in the forecast score (QLIKE), with 95% ranges. Non
 ## How sure is this?
 - **Tomorrow: fairly sure.** The 2004 to 2018 test would reliably have found an improvement of about 2%.
 - **One month: less sure.** There are only about 180 separate months in 2004 to 2018, so an improvement below about 11% could be missed.
-- The result did not depend on the main choices: ten one-off changes, such as other news windows, other topics and an AI-scored risk index, did not produce a meaningful improvement.
+- The result did not depend on the main choices: ten one-off changes, such as other news windows, other topics and an AI-scored risk index, did not produce a meaningful improvement. The closest was learning from all past data and not only the last 1,000 days, where public data helped tomorrow's forecast by 0.7% without the VIX and 0.3% with it. The luck test is less reliable for that version.
 - Some of the public data is revised after it is published, which favours it slightly. It still did not help.
 
 ## Conclusion
