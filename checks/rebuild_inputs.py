@@ -35,7 +35,8 @@ pool = [d for d in days if pd.Timestamp("2004-03-01") <= d <= pd.Timestamp("2018
 
 # ---------------------------------------------------------------- 1. rebuild
 def table(d, col): return {k.date(): float(v) for k, v in zip(d.index, d[col]) if v == v}
-px = pd.read_csv(RAW + "spy_to_2018.csv", parse_dates=["Date"]).set_index("Date")
+END = base["CUT"]
+px = pd.read_csv(RAW + f"spy_to_{END.year}.csv", parse_dates=["Date"]).set_index("Date")
 cal = [d.date() for d in px.index]
 O, H, L, C = ([float(x) for x in px[k]] for k in ["Open", "High", "Low", "Close"])
 e = pd.read_csv(RAW + "epu.csv").dropna()
@@ -44,7 +45,7 @@ gpr = table(pd.read_excel(RAW + "gpr.xls").set_index("date"), "GPRD")
 tone = table(pd.read_excel(RAW + "sentiment.xlsx", sheet_name="Data").dropna().set_index("date"), "News Sentiment")
 fed = pd.read_excel(RAW + "fed.xlsx", sheet_name="Statements")
 fed = {pd.Timestamp(d).date(): abs(float(s)) for d, u, s in fed[["Date", "Unscheduled", "UST2Y"]].values if u == 0}
-ust = pd.concat([pd.read_csv(RAW + f"ust_{y}.csv") for y in range(1999, 2019)])
+ust = pd.concat([pd.read_csv(RAW + f"ust_{y}.csv") for y in range(1999, END.year + 1)])
 ust = {date(int(d[6:]), int(d[:2]), int(d[3:5])): (a, b, c) for d, a, b, c in ust[["Date", "3 Mo", "2 Yr", "10 Yr"]].values}
 ofr = pd.read_csv(RAW + "ofr.csv", parse_dates=["Date"]).set_index("Date")
 credit, funding = table(ofr, "Credit"), table(ofr, "Funding")
@@ -82,6 +83,7 @@ def by_hand(t):
     recent = [d for d in cal[max(i - 4, 0): i + 1] if d in fed]            # a decision in the last 5 trading days, today included
     out["fed_surprise"] = fed[recent[-1]] if recent else 0.0
     out["fed_next30"] = float(sum(t < d <= t + td(days=30) for d in fed))
+    if t < date(2020, 3, 15) and t + td(days=30) >= date(2020, 3, 18): out["fed_next30"] += 1      # planned, later cancelled
     published = sorted(d for d, v in ust.items() if v[1] == v[1] and d <= t - td(days=1))
     out["yield2_change"] = ust[published[-1]][1] - ust[published[-22]][1]
     d = t - td(days=1)
@@ -101,6 +103,8 @@ def by_hand(t):
 
 worst = 0.0
 sample = random.sample(pool, 60) + [pd.Timestamp("2008-12-15"), pd.Timestamp("2008-12-16"), pd.Timestamp("2008-12-23")]
+if END > base["BUILD_END"]:                                      # once the hidden years are open, check those too
+    sample += random.sample([d for d in days if pd.Timestamp("2018-12-31") <= d <= END - pd.Timedelta(days=31)], 40) + [pd.Timestamp("2020-03-02")]
 for t in sample:
     mine = by_hand(t.date())
     theirs = {**inputs.loc[t].to_dict(), "target_tomorrow": base["targets"].at[t, "tomorrow"], "target_month": base["targets"].at[t, "month"]}

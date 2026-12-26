@@ -24,7 +24,7 @@ def run(change=None):
 base = run()
 
 # 1. rebuild
-px = pd.read_csv("data/raw/spy_to_2018.csv", parse_dates=["Date"])
+px = pd.read_csv(f"data/raw/spy_to_{base['CUT'].year}.csv", parse_dates=["Date"]); px = px[px["Date"] <= base["BUILD_END"]].reset_index(drop=True)
 O, H, L, C = (px[k].tolist() for k in ["Open", "High", "Low", "Close"]); D = px["Date"].tolist(); n = len(D)
 var = [math.nan] + [math.log(O[i] / C[i-1])**2 + 0.5 * math.log(H[i] / L[i])**2 - (2 * math.log(2) - 1) * math.log(C[i] / O[i])**2 for i in range(1, n)]
 avg = lambda a, b: sum(var[a:b]) / (b - a)                      # average variance over positions a to b-1
