@@ -1,12 +1,36 @@
 # Forecasting S&P 500 volatility with free public data
 
-**Status: in progress.** The data and the forecasts from past prices are built and checked. The VIX and the public data come next, so the main question is not answered yet.
-
-**So far (2004 to 2018, forecasting tomorrow):** past prices alone explain about half of the day-to-day change in log volatility. The 20 worst misses were all days that turned out far wilder than forecast. The worst was 24 June 2016, after the Brexit vote.
-
 **Volatility** is how much a price swings, whichever way it goes. This project forecasts how much the S&P 500 will swing tomorrow and over the next 30 days, using past prices and a broad set of free public data on news, interest rates, the economy and financial stress. It then checks whether that public data adds anything to the **VIX**, which is worked out from option prices and shows how much traders expect the S&P 500 to swing over the next 30 days.
 
 It is a practice project that aims to be careful. It does not forecast returns, claim a trading profit, or present a new discovery.
+
+## Result
+**Free public data did not measurably improve on the VIX and past prices.** The answer was the same in 2004 to 2018, where the method was built, and in 2019 to 2026, which stayed closed until the method was final.
+
+![Change in forecast score from adding public data](figures/main_result.png)
+
+| What public data adds | 2004 to 2018 | 2019 to 2026 (hidden) |
+|---|---|---|
+| Tomorrow, without the VIX | +0.5% (-1.0% to +2.0%) | 0.0% (-1.2% to +1.1%) |
+| Tomorrow, with the VIX | +0.1% (-0.9% to +1.0%) | -0.6% (-2.9% to +1.6%) |
+| Next 30 days, with the VIX | -5.7% (-14.1% to +0.6%) | -2.2% (-6.6% to +0.8%) |
+
+The numbers are improvements in the forecast score (QLIKE), with 95% ranges. None of them can be told apart from luck.
+
+**Other findings**
+- **The VIX does help.** Adding it to past prices improved the forecast for tomorrow by 10% in 2004 to 2018 and 6% in 2019 to 2026.
+- **Financial stress data helped by itself** (+1.4% for tomorrow in 2004 to 2018), but not once the VIX was included (+0.1%). This was one of many side comparisons, so it is only suggestive.
+- **Extreme days are where the errors are.** The worst 5% of days caused about a third of the error for tomorrow.
+- **The VIX was usually already high before the wildest days** (17 of 20, then 18 of 20), but the worst misses were days when things looked calm. On 24 February 2020, as Covid spread, the forecast was 14% and the outcome was 65%.
+
+## How sure is this?
+- **Tomorrow: fairly sure.** The 2004 to 2018 test would reliably have found an improvement of about 2%.
+- **One month: less sure.** There are only about 180 separate months in 2004 to 2018, so an improvement below about 11% could be missed.
+- The result did not depend on the main choices: ten one-off changes, such as other news windows, other topics and an AI-scored risk index, did not produce a meaningful improvement.
+- Some of the public data is revised after it is published, which favours it slightly. It still did not help.
+
+## Conclusion
+*To be written by Adrian.*
 
 ## Files
 | File | What it is |
@@ -15,14 +39,15 @@ It is a practice project that aims to be careful. It does not forecast returns, 
 | `PLAN.md` | The data, method and checks, fixed before any result |
 | `DECISIONS.md` | Why each choice was made, its weak point, and every change since |
 | `SOURCES.md` | Where each dataset comes from and how late it is used |
-| `checks/` | Separate scripts that rebuild key numbers another way |
+| `checks/` | Separate scripts that rebuild the numbers another way and test for future information |
+| `figures/` | The charts used here |
 
 The data is not uploaded. The notebook downloads it on the first run and keeps it in `data/`.
 
 To run it: `pip install -r requirements.txt`, then open the notebook and run all cells. The first run downloads about 180 MB.
 
 ## Hidden years
-Everything is built and scored on 2004 to 2018. The loader cuts the data at 31 December 2018. The years from 2019 will be opened once, after the method is final, and reported whatever they show.
+The method was built and scored on 2004 to 2018, with the data cut at 31 December 2018. The Git tag `final-method` marks where it was fixed. The years from 2019 were then opened once, and nothing in the method was changed afterwards. An earlier project by the same author used the same pre-2019 prices.
 
 ## Who did what
 An AI assistant (Claude) wrote most of the code and found most of the sources. Adrian Chau made the main design decisions, which `DECISIONS.md` lists by name. The forecasts are checked by date checks, by a test that scrambles the future, and by rebuilding key numbers separately.
