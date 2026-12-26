@@ -1,0 +1,97 @@
+# Choices and reasons
+
+Sections 1 to 5 were written on 25 December 2026, before any result. Section 6 records every change and every open detail settled since then.
+
+**How to read "From":** *Adrian* means he raised it. *Claude, agreed* means Claude suggested it and Adrian accepted it. *Claude* means Claude chose it and Adrian has not yet confirmed that he would defend it.
+
+## 1. What we are doing, in plain words
+
+- **We predict** how much the S&P 500 will swing, tomorrow and over the next 30 days.
+- **We compare with** the VIX, which is the options market's own forecast of the same thing.
+- **We ask** whether free public data adds anything to the VIX and past prices.
+- **We do not** predict returns, pick investments, copy a hedge fund, or try to outperform one.
+
+SPY is a fund that simply holds the S&P 500. It is only our source of S&P 500 prices. Forecasting volatility matters because it is used to price options, size positions and set risk limits.
+
+## 2. The situation the choices were made in
+
+**What we knew**
+- Volatility is fairly predictable. Returns are very hard to predict.
+- Forecasting volatility alone is standard, so it needs a serious opponent.
+- Published studies find that the VIX with past prices is hard to beat over a month.
+
+**What we did not know**
+- Whether public data adds anything. This is the question.
+- What professionals see before the public does. We cannot copy their speed or paid data.
+
+**Limits**
+- Time is short, so a finished simple method beats an unfinished clever one.
+- Free data only, and nothing within the day.
+- Adrian is strong in statistics and new to finance, so every part must be something he can explain.
+- An AI assistant writes most of the code. So the checks, the choices and the reasons carry the value.
+
+## 3. Principles behind the choices
+
+1. **Use good public work.** If tested data already exists, building a worse version is pointless. (Adrian)
+2. **Relevance before quantity.** Information matters only if it can reach the companies in the S&P 500. A remote event with no link should not count. (Adrian)
+3. **Avoid what no competent person would do**, even if nothing here is brilliant. (Adrian)
+4. **Do not claim more than was done.** Call it a careful practice project, not a discovery. (Adrian)
+5. **Compare like with like.** The same period, the same units, and the same information on both sides. (A fellow student raised the period)
+6. **Decide before looking at results,** and write it down. (Claude, agreed)
+
+## 4. The choices
+
+| Choice | From | Other options | Why this one | Weak point to admit |
+|---|---|---|---|---|
+| Forecast swings, not returns | Adrian | Predict up or down | "Markets rise over years" earns no credit, and returns are close to unpredictable | Says nothing about making money |
+| Short horizons: a day and a month | Adrian | Yearly | Closer to real work. A month matches the VIX | Few separate months |
+| **S&P 500, through SPY** | Adrian chose funds over single shares; Claude chose SPY | Single shares, oil, gold, UK shares | The VIX is a forecast of exactly this index. It has long free data, and there is no single company to justify | One market, so the result may not hold elsewhere |
+| No UK market in the main project | Claude, after Adrian asked for UK data | FTSE 100 or 250 | No free, current UK version of the VIX was found, so there would be no opponent | A UK side test is optional and not done |
+| Data scored from 2004 | Adrian wanted modern data; Claude set the date | From 1993, or from 2010 | Includes the 2008 crisis. Each forecast learns only from about the last four years | Fewer months than an earlier start |
+| The VIX as opponent | Claude, after Adrian said that forecasting volatility alone is obvious | A simple average | Beating a weak forecast impresses nobody | The VIX includes a charge for risk, so it is corrected first |
+| VIX plus past prices over a month | Claude, agreed | The VIX alone | Otherwise public data may look useful only because past prices were left out | Harder to beat |
+| Compare the VIX with 30 calendar days | A fellow student | Compare it with tomorrow | It is a 30-day forecast | None |
+| Published indices, not scored articles | Claude used two at first. Adrian made it a principle and asked for many more | A language model scoring news | Tested, public and repeatable. A language model already knows what happened next | Coverage counts measure attention, not surprise. Some values are revised later |
+| Five groups of data | Adrian asked for more than politics; Claude found the sources | Two news indices only | Covers news, interest rates, the economy, financial stress and topics | Not complete: no company results or surprise in inflation and jobs figures |
+| Size of each Fed surprise, not only the date | Adrian said dates were too weak. Claude found the data | Dates only | The date alone says little. Used only after the announcement, because nobody knew it before | Does not help forecast the day itself |
+| Topics by coverage **and** exposure | Adrian: exposure. Claude: coverage | Coverage only, or all topics | Coverage alone would have dropped financial crises just before 2008 | Some hindsight is possible, so two other versions are reported |
+| Test with and without the VIX | Claude, agreed | Only with it | Separates "useless" from "already known to traders" | More comparisons, so they are corrected for |
+| Ridge regression for public data | Claude | Ordinary regression, or a complex model | Many inputs and few separate months. It shrinks weak inputs instead of trusting them | Harder to read single coefficients |
+| Rolling 1,000-day window | Claude | All past data | Old behaviour drops out by itself, and the test for luck stays valid | The number is a judgement, so all past data is also tried |
+| QLIKE score | Claude | Squared error | Punishes underestimating risk more | Less familiar, so squared error is also shown |
+| 2019 to 2026 opened once | Claude, agreed | Stop in 2018, or keep adjusting | Adjusting after looking is like resitting an exam after seeing the paper | Everyone already roughly knows those years |
+
+**What coverage and exposure mean**
+- **Coverage:** how often newspapers write about the topic. A topic in almost no articles is mostly zeros, so there is nothing to learn from.
+- **Exposure:** whether the topic can really affect companies in the S&P 500.
+- General factors, such as geopolitics, interest rates and central banks, affect every company. Industry topics are added for the largest industries.
+
+## 5. The main weaknesses
+
+**How the meaning of events is handled.** (Adrian's argument.) The real reasons for big swings are events, which are words and not numbers. That would be a glaring weakness, and it is why he looked for published data that had already been quantified: the researchers who built each dataset turned events into numbers, and tested how well that worked. This removes most of the problem. The numbers do separate serious events from minor ones: geopolitical risk is normally about 92, reached 811 after 9/11, and only 110 around the 2019 coup in Sudan. Funding stress is normally near 0 and reached 9.58 after Lehman. A smaller part remains: the topic shares show what people worry about, not how serious it is. An AI-scored version of the geopolitical index is used as a check, and stage 4 explains the biggest misses in words.
+
+**About 180 separate months.** This is a different problem, and good data does not remove it. It is about how many times each kind of event happened. Even a perfect measure of financial crises would see only a few of them in these years, so it is hard to be sure how the next one would behave. A forecast is made every day, but forecasts a day apart share almost the whole month, so they are not independent evidence. Small improvements may therefore be impossible to tell from luck.
+
+What we do about it:
+- Rely mainly on the next-day test, which has about 3,700 days.
+- Before looking at the main comparisons, work out how large an improvement the one-month test could reliably detect.
+- Report 2019 to 2026 by itself first, then together with the earlier years. That adds about 95 months and narrows the interval by roughly a fifth.
+- Later, if there is time, repeat on oil and gold, which move differently from shares.
+
+**Some data is revised later.** This slightly favours public data. So a "no improvement" result is safe. If there is an improvement, repeat it with longer delays, and with older versions of the files where they exist.
+
+**An earlier project used the same prices.** The author's previous study used pre-2019 prices of SPY and other funds, so 2004 to 2018 was not completely unseen.
+
+## 6. Changes and details settled after the plan was fixed
+
+All of these were settled before any forecast was made or scored. *From: Claude* in every row unless it says otherwise.
+
+| Date | What | Why |
+|---|---|---|
+| 26 Dec 2026 | **Fix.** The cancelled Fed meeting of 18 March 2020 must be added by hand when the hidden years are opened | The Fed held an emergency meeting on 15 March instead, so the data file has no scheduled entry for the 18th. The evening before 15 March, everyone still expected the scheduled one. Leaving it out would leak that it was cancelled |
+| 26 Dec 2026 | **Fed surprise column: `UST2Y`**, the move in the 2-year Treasury yield around the statement | It is never missing for scheduled meetings from 1999 to 2018. It still moved while the Fed's own rate was stuck near zero: from 2009 to 2015 its typical size was 0.016 points, against 0.004 for the column that tracks only the current rate (`MP1`). Chosen without looking at volatility |
+| 26 Dec 2026 | **"The 60 days before"** means the 60 days before the 7-day week begins, not overlapping it | Otherwise the week would be compared partly with itself |
+| 26 Dec 2026 | **"Change over the past month"** for the 2-year yield means 21 published trading days | The same length of month as the past-price model |
+| 26 Dec 2026 | **Economy index before December 2008** comes from the oldest version kept (5 December 2008), not today's version | No earlier version exists. The oldest one contains nothing learned after 2008. The two have a correlation of 0.93 over 2000 to 2008. These early values are still revised ones, which slightly favours public data |
+| 26 Dec 2026 | **SPY is downloaded only up to 31 December 2018** for now | The hidden prices are then not even on the computer. The other files arrive whole, so the loader cuts them |
+| 26 Dec 2026 | **The last one-month forecast scored is made on 30 November 2018** | Its 30 days end on 30 December. Any later one would need prices from 2019 |
