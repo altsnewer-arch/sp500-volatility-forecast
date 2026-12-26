@@ -1,6 +1,8 @@
 # Forecasting S&P 500 volatility with free public data
 
-**Status: in progress.** Stage 1 of 5, the data, is built and checked. No forecasts have been made yet, so there are no results.
+**Status: in progress.** The data and the forecasts from past prices are built and checked. The VIX and the public data come next, so the main question is not answered yet.
+
+**So far (2004 to 2018, forecasting tomorrow):** past prices alone explain about half of the day-to-day change in log volatility. The 20 worst misses were all days that turned out far wilder than forecast. The worst was 24 June 2016, after the Brexit vote.
 
 **Volatility** is how much a price swings, whichever way it goes. This project forecasts how much the S&P 500 will swing tomorrow and over the next 30 days, using past prices and a broad set of free public data on news, interest rates, the economy and financial stress. It then checks whether that public data adds anything to the **VIX**, which is worked out from option prices and shows how much traders expect the S&P 500 to swing over the next 30 days.
 
