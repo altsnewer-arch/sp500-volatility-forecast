@@ -47,7 +47,7 @@ The data is not uploaded. The notebook downloads it on the first run and keeps i
 To run it: `pip install -r requirements.txt`, then open the notebook and run all cells. The first run downloads about 180 MB.
 
 ## Hidden years
-The method was built and scored on 2004 to 2018, with the data cut at 31 December 2018. The Git tag `final-method` marks where it was fixed. The years from 2019 were then opened once, and nothing in the method was changed afterwards. An earlier project by the same author used the same pre-2019 prices.
+The method was built and scored on 2004 to 2018, with the data cut at 31 December 2018. It was fixed at commit `74c2016`, before the years from 2019 were opened. They were then opened once, and nothing in the method was changed afterwards. An earlier project by the same author used the same pre-2019 prices.
 
 ## Who did what
 An AI assistant (Claude) wrote most of the code and found most of the sources. Adrian Chau made the main design decisions, which `DECISIONS.md` lists by name. The forecasts are checked by date checks, by a test that scrambles the future, and by rebuilding key numbers separately.
