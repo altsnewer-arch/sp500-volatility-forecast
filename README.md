@@ -9,7 +9,7 @@ It is a practice project that aims to be careful. It does not forecast returns, 
 
 ![Change in forecast score from adding public data](figures/main_result.png)
 
-| What public data adds | 2004 to 2018 | 2019 to 2026 (hidden) |
+| What public data adds | 2004 to 2018 | 2019 to 2026 (test years) |
 |---|---|---|
 | Tomorrow, without the VIX | +0.5% (-1.0% to +2.0%) | 0.0% (-1.2% to +1.1%) |
 | Tomorrow, with the VIX | +0.1% (-0.9% to +1.0%) | -0.6% (-2.9% to +1.6%) |
@@ -18,6 +18,7 @@ It is a practice project that aims to be careful. It does not forecast returns, 
 The numbers are improvements in the forecast score (QLIKE), with 95% ranges. None of them can be told apart from luck.
 
 **Other findings**
+- **Past prices with the VIX beat a standard benchmark clearly.** On the test years, the error for tomorrow was 27% lower than with EWMA, a moving average often used for daily volatility (95% range 20% to 36%).
 - **The VIX does help.** Adding it to past prices improved the forecast for tomorrow by 10% in 2004 to 2018 and 6% in 2019 to 2026.
 - **Financial stress data helped by itself** (+1.4% for tomorrow in 2004 to 2018), but not once the VIX was included (+0.1%). This was one of many side comparisons, so it is only suggestive.
 - **Extreme days are where the errors are.** The worst 5% of days caused about a third of the error for tomorrow.
@@ -46,8 +47,8 @@ The data is not uploaded. The notebook downloads it on the first run and keeps i
 
 To run it: `pip install -r requirements.txt`, then open the notebook and run all cells. The first run downloads about 180 MB.
 
-## Hidden years
-The method was built and scored on 2004 to 2018, with the data cut at 31 December 2018. It was fixed at commit `74c2016`, before the years from 2019 were opened. They were then opened once, and nothing in the method was changed afterwards. An earlier project by the same author used the same pre-2019 prices.
+## Test years
+The method was built and scored on 2004 to 2018, with the data cut at 31 December 2018. It was fixed at commit `74c2016`, before the years from 2019 were opened. They were then opened once, and nothing in the method was changed afterwards. Holding them back is what makes them a fair test, because the method could not be adjusted to suit them. All of the data and results are now open. An earlier project by the same author used the same pre-2019 prices.
 
 ## Who did what
 An AI assistant (Claude) wrote most of the code and found most of the sources. Adrian Chau made the main design decisions, which `DECISIONS.md` lists by name. The forecasts are checked by date checks, by a test that scrambles the future, and by rebuilding key numbers separately.

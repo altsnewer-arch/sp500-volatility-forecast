@@ -115,8 +115,8 @@ Everything else is secondary and labelled so.
 **Years**
 - Load prices from June 1999. Learning starts in January 2000, when the financial stress data begins.
 - **Build and score:** 1 March 2004 to 31 December 2018, about 180 separate months.
-- **Hidden:** 2019 to November 2026. The loader cuts the data at 31 December 2018 until the method is final. Open it **once** and report it whatever it shows, by itself first and then combined with 2004 to 2018.
-- "Hidden" has limits. Everyone roughly knows what happened in those years, and an earlier project by the same author used the same pre-2019 prices.
+- **Test years:** 2019 to November 2026. The loader cuts the data at 31 December 2018 until the method is final. Open it **once** and report it whatever it shows, by itself first and then combined with 2004 to 2018.
+- "Held back" has limits. Everyone roughly knows what happened in those years, and an earlier project by the same author used the same pre-2019 prices.
 
 ## 4. Checks before any result is believed
 - For every forecast, the code confirms that each input was published, and each outcome learned from was finished. It stops if not.
@@ -145,7 +145,7 @@ Everything else is secondary and labelled so.
 | 2. Past prices | Models 0 to 2, scoring, future-scramble test, worst 20 days |
 | 3. VIX and public data | Models 3 to 5, one-month test, fake data test |
 | 4. Biggest misses | Charts, then the final method is tagged |
-| 5. Hidden years and write-up | Run once, then finish the README |
+| 5. Test years and write-up | Run once, then finish the README |
 
 ## 7. Reading
 1. Corsi (2009): the HAR model
