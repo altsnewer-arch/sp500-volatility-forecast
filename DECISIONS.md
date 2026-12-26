@@ -88,7 +88,7 @@ All of these were settled before any forecast was made or scored. *From: Claude*
 
 | Date | What | Why |
 |---|---|---|
-| 26 Dec 2026 | **Fix.** The cancelled Fed meeting of 18 March 2020 must be added by hand when the hidden years are opened | The Fed held an emergency meeting on 15 March instead, so the data file has no scheduled entry for the 18th. The evening before 15 March, everyone still expected the scheduled one. Leaving it out would leak that it was cancelled |
+| 26 Dec 2026 | **Fix.** The Fed meeting planned for 18 March 2020 is written into the code as expected until 15 March 2020, the day it was replaced by an emergency meeting | The data file leaves it out because it never took place. Without this, the count of coming meetings would drop weeks early and hint that something was about to happen. It has no effect before 2020 |
 | 26 Dec 2026 | **Fed surprise column: `UST2Y`**, the move in the 2-year Treasury yield around the statement | It is never missing for scheduled meetings from 1999 to 2018. It still moved while the Fed's own rate was stuck near zero: from 2009 to 2015 its typical size was 0.016 points, against 0.004 for the column that tracks only the current rate (`MP1`). Chosen without looking at volatility |
 | 26 Dec 2026 | **"The 60 days before"** means the 60 days before the 7-day week begins, not overlapping it | Otherwise the week would be compared partly with itself |
 | 26 Dec 2026 | **"Change over the past month"** for the 2-year yield means 21 published trading days | The same length of month as the past-price model |
