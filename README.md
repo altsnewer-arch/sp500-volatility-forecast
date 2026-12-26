@@ -19,7 +19,7 @@ The numbers are improvements in the forecast score (QLIKE), with 95% ranges. Non
 
 **Other findings**
 - **Past prices with the VIX beat a standard benchmark clearly.** On the test years, the error for tomorrow was 27% lower than with EWMA, a moving average often used for daily volatility (95% range 20% to 36%).
-- **The VIX does help.** Adding it to past prices improved the forecast for tomorrow by 10% in 2004 to 2018 and 6% in 2019 to 2026.
+- **The VIX does help.** Adding it to past prices improved the forecast for tomorrow by 10% in 2004 to 2018 and 6% in 2019 to 2026. The second figure depends on the score: on the test years, measured by the plain average miss in volatility points, adding the VIX was slightly worse (5.8 against 5.6).
 - **Financial stress data helped by itself** (+1.4% for tomorrow in 2004 to 2018), but not once the VIX was included (+0.1%). This was one of many side comparisons, so it is only suggestive.
 - **Extreme days are where the errors are.** The worst 5% of days caused about a third of the error for tomorrow.
 - **The VIX was usually already high before the wildest days** (17 of 20, then 18 of 20), but the worst misses were days when things looked calm. On 24 February 2020, as Covid spread, the forecast was 14% and the outcome was 65%.
@@ -29,6 +29,9 @@ The numbers are improvements in the forecast score (QLIKE), with 95% ranges. Non
 - **One month: less sure.** There are only about 180 separate months in 2004 to 2018, so an improvement below about 11% could be missed.
 - The result did not depend on the main choices: ten one-off changes, such as other news windows, other topics and an AI-scored risk index, did not produce a meaningful improvement. The closest was learning from all past data and not only the last 1,000 days, where public data helped tomorrow's forecast by 0.7% without the VIX and 0.3% with it. The luck test is less reliable for that version.
 - Some of the public data is revised after it is published, which favours it slightly. It still did not help.
+- **Most of the public indices did not exist in the early years.** Researchers built them later and filled in the past, so a forecaster in 2004 could not have used them. This also favours the public data. The 27% result does not depend on them, because it uses only prices and the VIX.
+- **The 27% result was checked for unfair advantages** (`checks/audit_headline.py`). It holds with the previous day's VIX (27%), against a refitted benchmark (28%), without 2020 (25%), and in every single year. In plain volatility points the average miss is 14% smaller. This comparison was added after the test years were opened.
+- The study was designed in 2026, by people and an AI that already knew roughly what happened in these years.
 
 ## Conclusion
 *To be written by Adrian.*
