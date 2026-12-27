@@ -18,6 +18,7 @@ It is a practice project that aims to be careful. It does not forecast returns, 
 The numbers are improvements in the forecast score (QLIKE), with 95% ranges. None of them can be told apart from luck.
 
 **Other findings**
+- **Against HAR, a standard volatility model, the error for tomorrow was 11% lower** on the test years (QLIKE 0.378 against 0.426). No 95% range was computed for this comparison.
 - **Past prices with the VIX beat a standard benchmark clearly.** On the test years, the error for tomorrow was 27% lower than with EWMA, a moving average often used for daily volatility (95% range 20% to 36%).
 - **The VIX does help.** Adding it to past prices improved the forecast for tomorrow by 10% in 2004 to 2018 and 6% in 2019 to 2026. The second figure depends on the score: on the test years, measured by the plain average miss in volatility points, adding the VIX was slightly worse (5.8 against 5.6).
 - **Financial stress data helped by itself** (+1.4% for tomorrow in 2004 to 2018), but not once the VIX was included (+0.1%). This was one of many side comparisons, so it is only suggestive.
@@ -34,7 +35,7 @@ The numbers are improvements in the forecast score (QLIKE), with 95% ranges. Non
 - The study was designed in 2026, by people and an AI that already knew roughly what happened in these years.
 
 ## Conclusion
-*To be written by Adrian.*
+Free public data on news, interest rates, the economy and financial stress did not improve on what past prices and the VIX already say about tomorrow's or next month's volatility. The likely reason is that traders read the same news and act on it quickly, so by the end of the day its effect is already in option prices. This does not mean public information is useless, only that free daily indices arrive too late or too coarsely to add anything. What did work was combining past prices with the VIX, which cut forecast error by 27% against a moving average and 11% against HAR on years kept back until the method was fixed. The biggest misses came on days that looked calm, such as 24 February 2020, so the hard problem is spotting when calm is about to break, not measuring how tense things already are. With more time, I would test faster data, such as news timed within the day, and check whether the result holds in other markets.
 
 ## Files
 | File | What it is |
